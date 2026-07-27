@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+        name="description"
+        content="Prova de conceito de formatos responsivos, object-fit e ponto focal de imagens."
+    >
+    <title>Enquadramento de imagens com CSS e ponto focal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <div class="editor-entry container">
+            <a href="editor.html">
+                Abrir editor de ponto focal
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+        <section class="source-section container" aria-labelledby="source-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Imagens de referência</p>
+                    <h2 id="source-title">Originais utilizados</h2>
+                </div>
+                <p>
+                    As dimensões abaixo são as dimensões reais dos arquivos de origem. A mesma URL
+                    é repetida em todos os modelos.
+                </p>
+            </div>
+
+            <!--
+                Para trocar as imagens no futuro, substitua estas duas URLs e repita cada URL
+                sem alterações nos respectivos modelos abaixo.
+            -->
+            <div class="source-grid">
+                <article class="source-card source-card-landscape">
+                    <figure class="source-preview landscape-preview">
+                        <img
+                            src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;q=85"
+                            alt="Pessoa diante de uma extensa paisagem de montanhas"
+                            width="6016"
+                            height="4016"
+                        >
+                    </figure>
+                    <div class="source-details">
+                        <div class="source-title">
+                            <div>
+                                <span>Imagem 01</span>
+                                <h3>Paisagem horizontal</h3>
+                            </div>
+                            <span class="orientation">horizontal</span>
+                        </div>
+                        <div class="dimension-box" aria-label="Dimensões originais: 6016 por 4016 pixels">
+                            <span>Dimensões originais</span>
+                            <strong>6016 × 4016 <small>px</small></strong>
+                            <p>Proporção aproximada: <b>3:2</b></p>
+                        </div>
+                        <p class="source-note">
+                            Fotografia de Alessio Soggetti no Unsplash. Demonstra a perda de contexto
+                            quando uma cena ampla ocupa um slot vertical.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="source-card source-card-portrait">
+                    <figure class="source-preview portrait-preview">
+                        <img
+                            src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;q=85"
+                            alt="Mulher de chapéu em pé junto a uma parede amarela"
+                            width="3934"
+                            height="5901"
+                        >
+                    </figure>
+                    <div class="source-details">
+                        <div class="source-title">
+                            <div>
+                                <span>Imagem 02</span>
+                                <h3>Retrato vertical</h3>
+                            </div>
+                            <span class="orientation">vertical</span>
+                        </div>
+                        <div class="dimension-box" aria-label="Dimensões originais: 3934 por 5901 pixels">
+                            <span>Dimensões originais</span>
+                            <strong>3934 × 5901 <small>px</small></strong>
+                            <p>Proporção aproximada: <b>2:3</b></p>
+                        </div>
+                        <p class="source-note">
+                            Fotografia de Arm Bunlue no Unsplash. O assunto fora do centro evidencia
+                            o efeito do ponto focal.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section demo-section-muted" aria-labelledby="cover-title">
+            <div class="container">
+                <div class="section-heading mode-heading">
+                    <div>
+                        <p class="eyebrow">Preenchimento total</p>
+                        <h2 id="cover-title">1. Image Cover</h2>
+                    </div>
+                    <div class="mode-description">
+                        <span class="tag tag-cover">cover</span>
+                        <p>
+                            Preenche todos os slots sem distorcer. O excedente é recortado a partir
+                            do centro: <code>50% 50%</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <article class="image-demo" aria-labelledby="cover-landscape-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 01 · 6016 × 4016 px</span>
+                            <h3 id="cover-landscape-title">Paisagem horizontal</h3>
+                        </div>
+                        <code>object-fit: cover</code>
+                    </div>
+                    <div class="format-layout">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame ratio-16x9 fit-cover">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem horizontal no formato 16 por 9 com cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame ratio-4x3 fit-cover">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem horizontal no formato 4 por 3 com cover"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame ratio-1x1 fit-cover">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem horizontal no formato quadrado com cover"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame ratio-9x16 fit-cover">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem horizontal no formato 9 por 16 com cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> 16:9 preserva a cena; 9:16 remove grande parte
+                        das laterais para preencher o slot.
+                    </p>
+                </article>
+
+                <article class="image-demo" aria-labelledby="cover-portrait-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 02 · 3934 × 5901 px</span>
+                            <h3 id="cover-portrait-title">Retrato vertical</h3>
+                        </div>
+                        <code>object-fit: cover</code>
+                    </div>
+                    <div class="format-layout">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame ratio-16x9 fit-cover">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato vertical no formato 16 por 9 com cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame ratio-4x3 fit-cover">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato vertical no formato 4 por 3 com cover"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame ratio-1x1 fit-cover">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato vertical no formato quadrado com cover"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame ratio-9x16 fit-cover">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato vertical no formato 9 por 16 com cover"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> o retrato funciona melhor em 9:16, enquanto 16:9
+                        corta uma grande parte da altura original.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="position-title">
+            <div class="container">
+                <div class="section-heading mode-heading">
+                    <div>
+                        <p class="eyebrow">Enquadramento dirigido</p>
+                        <h2 id="position-title">2. Cover + Position</h2>
+                    </div>
+                    <div class="mode-description">
+                        <span class="tag tag-focal">ponto focal</span>
+                        <p>
+                            Mantém o preenchimento do cover, mas prioriza o assunto. A mira mostra
+                            as mesmas coordenadas utilizadas em <code>object-position</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <article class="image-demo" aria-labelledby="position-landscape-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 01 · 6016 × 4016 px</span>
+                            <h3 id="position-landscape-title">Paisagem horizontal</h3>
+                        </div>
+                        <code>foco: 56% 48%</code>
+                    </div>
+                    <div class="format-layout" style="--focal-x: 56%; --focal-y: 48%;">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame ratio-16x9 fit-cover has-focal">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem em 16 por 9 com ponto focal sobre a pessoa"
+                                    loading="lazy"
+                                >
+                                <span class="focal-marker" aria-hidden="true"></span>
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame ratio-4x3 fit-cover has-focal">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem em 4 por 3 com ponto focal sobre a pessoa"
+                                        loading="lazy"
+                                    >
+                                    <span class="focal-marker" aria-hidden="true"></span>
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame ratio-1x1 fit-cover has-focal">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem quadrada com ponto focal sobre a pessoa"
+                                        loading="lazy"
+                                    >
+                                    <span class="focal-marker" aria-hidden="true"></span>
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame ratio-9x16 fit-cover has-focal">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem em 9 por 16 com ponto focal sobre a pessoa"
+                                    loading="lazy"
+                                >
+                                <span class="focal-marker" aria-hidden="true"></span>
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> a pessoa permanece na área visível, inclusive
+                        quando o quadro se torna vertical.
+                    </p>
+                </article>
+
+                <article class="image-demo" aria-labelledby="position-portrait-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 02 · 3934 × 5901 px</span>
+                            <h3 id="position-portrait-title">Retrato vertical</h3>
+                        </div>
+                        <code>foco: 68% 34%</code>
+                    </div>
+                    <div class="format-layout" style="--focal-x: 68%; --focal-y: 34%;">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame ratio-16x9 fit-cover has-focal">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato em 16 por 9 com ponto focal sobre o rosto"
+                                    loading="lazy"
+                                >
+                                <span class="focal-marker" aria-hidden="true"></span>
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame ratio-4x3 fit-cover has-focal">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato em 4 por 3 com ponto focal sobre o rosto"
+                                        loading="lazy"
+                                    >
+                                    <span class="focal-marker" aria-hidden="true"></span>
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame ratio-1x1 fit-cover has-focal">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato quadrado com ponto focal sobre o rosto"
+                                        loading="lazy"
+                                    >
+                                    <span class="focal-marker" aria-hidden="true"></span>
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame ratio-9x16 fit-cover has-focal">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato em 9 por 16 com ponto focal sobre o rosto"
+                                    loading="lazy"
+                                >
+                                <span class="focal-marker" aria-hidden="true"></span>
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> o foco deslocado para a direita e para cima
+                        protege o rosto e o chapéu nos cortes horizontais.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section demo-section-muted" aria-labelledby="contain-title">
+            <div class="container">
+                <div class="section-heading mode-heading">
+                    <div>
+                        <p class="eyebrow">Preservação integral</p>
+                        <h2 id="contain-title">3. Image Contain</h2>
+                    </div>
+                    <div class="mode-description">
+                        <span class="tag tag-contain">contain</span>
+                        <p>
+                            A imagem inteira permanece visível. O quadriculado identifica a parte
+                            do slot que não foi preenchida.
+                        </p>
+                    </div>
+                </div>
+
+                <article class="image-demo" aria-labelledby="contain-landscape-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 01 · 6016 × 4016 px</span>
+                            <h3 id="contain-landscape-title">Paisagem horizontal</h3>
+                        </div>
+                        <code>object-fit: contain</code>
+                    </div>
+                    <div class="format-layout">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame checker ratio-16x9 fit-contain">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem completa em um quadro 16 por 9"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame checker ratio-4x3 fit-contain">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem completa em um quadro 4 por 3"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame checker ratio-1x1 fit-contain">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Paisagem completa em um quadro quadrado"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame checker ratio-9x16 fit-contain">
+                                <img
+                                    src="https://images.unsplash.com/photo-1498252851347-021b48597b97?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Paisagem completa em um quadro 9 por 16"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> nenhuma parte da paisagem é removida, mas o slot
+                        9:16 apresenta uma grande área livre.
+                    </p>
+                </article>
+
+                <article class="image-demo" aria-labelledby="contain-portrait-title">
+                    <div class="demo-title">
+                        <div>
+                            <span>Imagem 02 · 3934 × 5901 px</span>
+                            <h3 id="contain-portrait-title">Retrato vertical</h3>
+                        </div>
+                        <code>object-fit: contain</code>
+                    </div>
+                    <div class="format-layout">
+                        <figure class="format-card format-wide">
+                            <figcaption><strong>16:9</strong><span>horizontal principal</span></figcaption>
+                            <div class="media-frame checker ratio-16x9 fit-contain">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato completo em um quadro 16 por 9"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                        <div class="format-bottom">
+                            <figure class="format-card">
+                                <figcaption><strong>4:3</strong><span>horizontal secundário</span></figcaption>
+                                <div class="media-frame checker ratio-4x3 fit-contain">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato completo em um quadro 4 por 3"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                            <figure class="format-card">
+                                <figcaption><strong>1:1</strong><span>quadrado</span></figcaption>
+                                <div class="media-frame checker ratio-1x1 fit-contain">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                        alt="Retrato completo em um quadro quadrado"
+                                        loading="lazy"
+                                    >
+                                </div>
+                            </figure>
+                        </div>
+                        <figure class="format-card format-tall">
+                            <figcaption><strong>9:16</strong><span>vertical</span></figcaption>
+                            <div class="media-frame checker ratio-9x16 fit-contain">
+                                <img
+                                    src="https://images.unsplash.com/photo-1554865513-5ab43a246eb6?auto=format&amp;fit=max&amp;w=1600&amp;q=85"
+                                    alt="Retrato completo em um quadro 9 por 16"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </figure>
+                    </div>
+                    <p class="demo-result">
+                        <strong>Resultado:</strong> o slot 9:16 aproveita melhor o retrato; os
+                        formatos horizontais mantêm tudo, mas exibem áreas laterais livres.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="recommendation" aria-labelledby="recommendation-title">
+            <div class="container recommendation-content">
+                <div>
+                    <p class="eyebrow">Padrão SGI V6</p>
+                    <h2 id="recommendation-title">Recomendação</h2>
+                </div>
+                <ul>
+                    <li><strong>Slots:</strong> definir proporções com <code>aspect-ratio</code>.</li>
+                    <li><strong>Padrão:</strong> usar <code>cover</code> com fallback central.</li>
+                    <li><strong>CMS:</strong> armazenar <code>focal_x</code> e <code>focal_y</code> em porcentagens.</li>
+                    <li><strong>Exceção:</strong> usar <code>contain</code> quando nada puder ser cortado.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>POC de imagens responsivas · HTML5 + CSS3 · página única</p>
+            <p>Sem JavaScript, frameworks ou crops físicos.</p>
+        </div>
+    </footer>
+</body>
+</html>
